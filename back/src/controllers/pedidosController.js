@@ -52,7 +52,98 @@ const crearPedido = async (req, res) => {
     }
 };
 
+const actualizarPedido = async (req, res) => {
+    try {
+        const idPedido = Number(req.params.id);
+        const { cantidad, estado } = req.body;
+
+        if (!idPedido) {
+            return res.status(400).json({
+                mensaje: "El id del pedido no es válido"
+            });
+        }
+
+        if (!cantidad || !estado) {
+            return res.status(400).json({
+                mensaje: "Cantidad y estado son obligatorios"
+            });
+        }
+
+        const request = new sql.Request();
+
+        request.input("IdPedido", sql.Int, idPedido);
+        request.input("Cantidad", sql.Int, Number(cantidad));
+        request.input("Estado", sql.NVarChar(20), estado);
+
+        await request.execute("dbo.usp_ActualizarPedido");
+
+        res.status(200).json({
+            mensaje: "Pedido actualizado correctamente"
+        });
+    } catch (error) {
+        console.error("Error al actualizar pedido:", error.message);
+
+        if (error.number === 50002) {
+            return res.status(404).json({
+                mensaje: error.message
+            });
+        }
+
+        if (error.number >= 50000) {
+            return res.status(400).json({
+                mensaje: error.message
+            });
+        }
+
+        res.status(500).json({
+            mensaje: "Error al actualizar el pedido"
+        });
+    }
+};
+
+const eliminarPedido = async (req, res) => {
+    try {
+        const idPedido = Number(req.params.id);
+
+        if (!idPedido) {
+            return res.status(400).json({
+                mensaje: "El id del pedido no es válido"
+            });
+        }
+
+        const request = new sql.Request();
+
+        request.input("IdPedido", sql.Int, idPedido);
+
+        await request.execute("dbo.usp_EliminarPedido");
+
+        res.status(200).json({
+            mensaje: "Pedido cancelado correctamente"
+        });
+    } catch (error) {
+        console.error("Error al eliminar pedido:", error.message);
+
+        if (error.number === 50002) {
+            return res.status(404).json({
+                mensaje: error.message
+            });
+        }
+
+        if (error.number >= 50000) {
+            return res.status(400).json({
+                mensaje: error.message
+            });
+        }
+
+        res.status(500).json({
+            mensaje: "Error al eliminar el pedido"
+        });
+    }
+};
+
 module.exports = {
     obtenerPedidos,
-    crearPedido
+    crearPedido,
+    actualizarPedido,
+    eliminarPedido
 };
