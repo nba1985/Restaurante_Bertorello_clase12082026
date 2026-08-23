@@ -1,0 +1,21 @@
+# Dependencias de Node.js
+node_modules/
+
+# Variables de entorno y credenciales
+.env
+**/.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Registros y archivos temporales
+*.log
+npm-debug.log*
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Configuraciones locales de editores
+.vscode/
+.idea/
