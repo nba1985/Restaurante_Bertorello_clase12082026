@@ -1,0 +1,306 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #222;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.seccion-formulario,
+.seccion-pedidos {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+}
+
+.seccion-formulario h2,
+.seccion-pedidos h2 {
+    margin-bottom: 20px;
+}
+
+#formPedido {
+    display: flex;
+    gap: 15px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.campo label {
+    font-weight: bold;
+}
+
+.campo input,
+.campo select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    min-width: 180px;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.btn-principal {
+    background-color: #222;
+    color: white;
+}
+
+#mensaje {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.encabezado-pedidos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.filtros {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-filtro {
+    background-color: #ddd;
+}
+
+.btn-filtro.activo {
+    background-color: #222;
+    color: white;
+}
+
+.contenedor-pedidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.tarjeta-pedido {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.tarjeta-pedido h3 {
+    margin-bottom: 15px;
+}
+
+.tarjeta-pedido p {
+    margin-bottom: 8px;
+}
+
+.estado {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.estado-pendiente {
+    background-color: #fff3cd;
+}
+
+.estado-preparacion {
+    background-color: #cfe2ff;
+}
+
+.estado-entregado {
+    background-color: #d1e7dd;
+}
+
+.edicion {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.edicion input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.acciones {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-guardar {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.btn-avanzar {
+    background-color: #198754;
+    color: white;
+}
+
+.btn-cancelar {
+    background-color: #dc3545;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.btn-cuenta {
+    background-color: #6f42c1;
+    color: white;
+}
+
+
+/* =============================
+   MODAL CUENTA
+============================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.activo {
+    display: flex;
+}
+
+.modal-contenido {
+    position: relative;
+    background-color: white;
+    width: 90%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    font-size: 28px;
+    color: #666;
+    padding: 0;
+}
+
+.modal-icono {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #6f42c1;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.modal-texto {
+    margin-top: 15px;
+    color: #666;
+}
+
+.modal-total {
+    margin: 15px 0 25px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #222;
+}
+
+.btn-modal {
+    background-color: #6f42c1;
+    color: white;
+    min-width: 120px;
+}
+
+.modal-icono-advertencia {
+    background-color: #dc3545;
+}
+
+.modal-botones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-confirmar {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-secundario {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-volver {
+    background-color: #fd7e14;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 95%;
+    }
+
+    #formPedido {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .campo input,
+    .campo select {
+        width: 100%;
+    }
+}

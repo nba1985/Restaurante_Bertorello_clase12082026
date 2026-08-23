@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurante Bertorello</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Restaurante Bertorello</h1>
+        <p>Gestión de pedidos</p>
+    </header>
+
+    <main>
+
+        <section class="seccion-formulario">
+            <h2>Nuevo pedido</h2>
+
+            <form id="formPedido">
+
+                <div class="campo">
+                    <label for="mesa">Mesa</label>
+                    <input
+                        type="number"
+                        id="mesa"
+                        min="1"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="plato">Plato</label>
+                    <select id="plato" required>
+                        <option value="">Seleccione un plato</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="cantidad">Cantidad</label>
+                    <input
+                        type="number"
+                        id="cantidad"
+                        min="1"
+                        value="1"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-principal">
+                    Crear pedido
+                </button>
+
+            </form>
+
+            <p id="mensaje"></p>
+        </section>
+
+
+        <section class="seccion-pedidos">
+
+            <div class="encabezado-pedidos">
+                <h2>Pedidos</h2>
+
+                <div class="filtros">
+
+                    <button
+                        class="btn-filtro activo"
+                        data-filtro="Todos"
+                    >
+                        Todos
+                    </button>
+
+                    <button
+                        class="btn-filtro"
+                        data-filtro="En curso"
+                    >
+                        En curso
+                    </button>
+
+                </div>
+            </div>
+
+            <div
+                id="contenedorPedidos"
+                class="contenedor-pedidos"
+            >
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL CUENTA -->
+
+    <div id="modalCuenta" class="modal">
+
+        <div class="modal-contenido">
+
+            <button
+                id="cerrarModal"
+                class="modal-cerrar"
+            >
+                ×
+            </button>
+
+            <div class="modal-icono">
+                $
+            </div>
+
+            <h2 id="modalTitulo">
+                Cuenta de la mesa
+            </h2>
+
+            <p class="modal-texto">
+                Total a pagar
+            </p>
+
+            <p id="modalTotal" class="modal-total">
+                $0
+            </p>
+
+            <button
+                id="btnAceptarCuenta"
+                class="btn-modal"
+            >
+                Aceptar
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL CONFIRMACIÓN -->
+
+<div id="modalConfirmacion" class="modal">
+
+    <div class="modal-contenido">
+
+        <button
+            id="cerrarConfirmacion"
+            class="modal-cerrar"
+        >
+            ×
+        </button>
+
+        <div class="modal-icono modal-icono-advertencia">
+            !
+        </div>
+
+        <h2 id="tituloConfirmacion">
+            Confirmar acción
+        </h2>
+
+        <p id="textoConfirmacion" class="modal-texto">
+            ¿Está seguro de realizar esta acción?
+        </p>
+
+        <div class="modal-botones">
+
+            <button
+                id="btnConfirmar"
+                class="btn-confirmar"
+            >
+                Sí, cancelar pedido
+            </button>
+
+            <button
+                id="btnCancelarConfirmacion"
+                class="btn-secundario"
+            >
+                Volver
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

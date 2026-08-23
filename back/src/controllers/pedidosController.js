@@ -141,9 +141,54 @@ const eliminarPedido = async (req, res) => {
     }
 };
 
+
+// =============================
+// TOTAL POR MESA
+// =============================
+
+const obtenerTotalPorMesa = async (req, res) => {
+    try {
+        const mesa = Number(req.params.mesa);
+
+        if (!mesa || mesa <= 0) {
+            return res.status(400).json({
+                mensaje: "La mesa debe ser mayor a cero"
+            });
+        }
+
+        const request = new sql.Request();
+
+        request.input("Mesa", sql.Int, mesa);
+
+        const resultado = await request.execute(
+            "dbo.usp_TotalPorMesa"
+        );
+
+        res.status(200).json(resultado.recordset[0]);
+
+    } catch (error) {
+        console.error(
+            "Error al obtener total por mesa:",
+            error.message
+        );
+
+        if (error.number >= 50000) {
+            return res.status(400).json({
+                mensaje: error.message
+            });
+        }
+
+        res.status(500).json({
+            mensaje: "Error al obtener el total de la mesa"
+        });
+    }
+};
+
+
 module.exports = {
     obtenerPedidos,
     crearPedido,
     actualizarPedido,
-    eliminarPedido
+    eliminarPedido,
+    obtenerTotalPorMesa
 };
